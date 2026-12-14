@@ -1,7 +1,7 @@
 APP_NAME := PaneBrowser
 BUILD_DIR := build
 APP_BUNDLE := $(BUILD_DIR)/$(APP_NAME).app
-INSTALL_DIR := $(HOME)/.local/share/panebrowser
+INSTALL_DIR := /Applications
 BIN_DIR := $(HOME)/.local/bin
 
 .PHONY: all build icon install uninstall clean
@@ -36,13 +36,13 @@ install: build
 	@mkdir -p $(INSTALL_DIR) $(BIN_DIR)
 	@rm -rf $(INSTALL_DIR)/$(APP_NAME).app
 	@cp -R $(APP_BUNDLE) $(INSTALL_DIR)/$(APP_NAME).app
-	@printf '#!/bin/zsh\nAPP_PATH="$$HOME/.local/share/panebrowser/PaneBrowser.app"\nif [ "$$#" -eq 0 ]; then\n  open "$$APP_PATH"\nelse\n  open -a "$$APP_PATH" --args "$$@"\nfi\n' > $(BIN_DIR)/panebrowser
+	@printf '#!/bin/zsh\nAPP_PATH="/Applications/PaneBrowser.app"\nif [ "$$#" -eq 0 ]; then\n  open "$$APP_PATH"\nelse\n  open -a "$$APP_PATH" --args "$$@"\nfi\n' > $(BIN_DIR)/panebrowser
 	@chmod +x $(BIN_DIR)/panebrowser
 	@/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f $(INSTALL_DIR)/$(APP_NAME).app
 	@echo "Installed to $(INSTALL_DIR)/$(APP_NAME).app and $(BIN_DIR)/panebrowser"
 
 uninstall:
-	@rm -rf $(INSTALL_DIR) $(BIN_DIR)/panebrowser
+	@rm -rf $(INSTALL_DIR)/$(APP_NAME).app $(BIN_DIR)/panebrowser
 	@echo "Uninstalled PaneBrowser"
 
 clean:

@@ -34,8 +34,8 @@ cd PaneBrowser
 make install
 ```
 
-安装完成后不会占用 `/Applications` 目录，也不会固定在程序坞中：
-* 应用位置：`~/.local/share/panebrowser/PaneBrowser.app`
+安装完成后即可在 Spotlight、Raycast、应用程序目录或终端中直接启动：
+* 应用位置：`/Applications/PaneBrowser.app`
 * 命令行入口：`~/.local/bin/panebrowser`
 
 ### 启动方式
